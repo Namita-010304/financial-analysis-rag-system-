@@ -1,0 +1,164 @@
+1️⃣ Test PDF → Chroma → Stats
+
+What file to drop?
+
+Any financial report PDF:
+
+e.g. a company annual report / 10-K / quarterly report
+
+Or even a finance textbook chapter PDF if you just want to test
+
+Size < 200MB (your UI already mentions that)
+
+Steps
+
+Stay on Data Ingestion tab.
+
+Under Financial Reports → Upload Financial Report (PDF):
+
+Click Browse files
+
+Pick your PDF.
+
+After it appears, click Process PDF.
+
+Watch the spinner. If all good you should see:
+
+✅ success message like
+Stored X chunks from <filename>
+
+Look at left sidebar → System Statistics:
+
+Reports count should increase from 0 to some number.
+
+Main may also increase if you aggregate there inside vector_store.
+
+👉 If you see a red Streamlit error block instead of a green success, copy it here.
+
+2️⃣ Test Market Data Ingestion
+
+Still in Data Ingestion, right side Market Data.
+
+In Stock Ticker Symbol, type for example: AAPL
+
+Choose Data Period (leave as 1y or 6mo).
+
+Click Fetch Market Data.
+
+You should see:
+
+A success message like Successfully fetched and stored market data for AAPL
+
+Below that:
+
+Current Price
+
+Market Cap
+
+P/E Ratio
+
+In the sidebar, Market count should go from 0 → >0.
+
+If it says “failed to fetch valid data”, just try another ticker (MSFT, GOOGL, TSLA).
+
+3️⃣ Test News Fetch + Storage
+
+Same tab, Financial News section.
+
+In News Ticker Filter (Optional) type: TSLA (or leave blank to use default).
+
+Click Fetch News.
+
+Expected:
+
+Green message: Fetched and stored N news articles.
+
+A “Top 5 Fetched News Articles” list with titles, sources, summaries.
+
+Sidebar News count should increase.
+
+If News stays at 0 and you get a warning, it may be an API / key issue – tell me the text of the warning.
+
+4️⃣ Test Query & Analysis (RAG actually working)
+
+Go to Query & Analysis tab.
+
+In the big text box, ask something that uses what you ingested, e.g.:
+
+If you uploaded an AAPL report:
+
+“Summarize the main risk factors for Apple based on the uploaded report and latest market data.”
+
+Leave:
+
+Response Type: analysis
+
+Number of Results: maybe 8
+
+Search Collection: all
+
+Click 🔍 Generate Analysis.
+
+You should see:
+
+A confidence indicator (High/Medium/Low).
+
+A Response text (paragraphs).
+
+A Sources Used section with expanders.
+
+Analysis Metadata with model/tokens/sources.
+
+If it says “No relevant documents found”, then:
+
+Maybe ingestion didn’t actually store anything → check sidebar counts again.
+
+5️⃣ Test Market Analysis Tab
+
+Go to Market Analysis tab.
+
+In Stock Ticker for Analysis, type AAPL.
+
+Click 📊 Analyze Market.
+
+Expected:
+
+Metrics (20-day change, Volatility, RSI, etc.).
+
+A big price chart.
+
+Volume / RSI charts.
+
+Risk metrics like VaR, Max Drawdown, Sharpe Ratio.
+
+If it errors, copy the error text here.
+
+6️⃣ Test News Sentiment Tab
+
+Go to News Sentiment tab.
+
+Type TSLA in Ticker for Sentiment Analysis.
+
+Click 📊 Analyze Sentiment.
+
+Expected:
+
+Overall Sentiment card (Positive/Negative/Neutral).
+
+Sentiment score + volatility metrics.
+
+Count of positive/negative/neutral articles.
+
+Expandable list of individual article sentiments.
+
+Quick checklist (to know everything is ok)
+
+✅ No red error blocks on any tab.
+
+✅ Sidebar counts (Reports, News, Market) become > 0 after you ingest.
+
+✅ Query & Analysis returns a meaningful answer with sources.
+
+✅ Market Analysis shows charts.
+
+✅ News Sentiment shows some sentiment summary.
